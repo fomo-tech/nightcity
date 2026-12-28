@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "NODE_ENV=production node server.js",
     "smoke": "node test/smoke.js",
-    "check:js": "node --check js/*.js"
+    "check:js": "node -e \"for (const file of require('node:fs').readdirSync('js')) if (file.endsWith('.js')) require('node:child_process').execFileSync(process.execPath, ['--check', 'js/' + file], {stdio: 'inherit'})\""
   },
   "dependencies": {
     "mongodb": "^6.20.0",
